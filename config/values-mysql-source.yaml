@@ -1,0 +1,31 @@
+temporal:
+  host_port: "localhost:7233"
+  namespace: "default"
+  task_queue: "DATA_QUALITY_PIPELINE"
+
+source:
+  type: "mysql"
+  database:
+    host: "localhost"
+    port: 3306
+    user: "root"
+    password: "password"
+    database: "ecommerce"
+    query: "SELECT InvoiceNo, StockCode, Description, Quantity, InvoiceDate, UnitPrice, CustomerID, Country FROM orders"
+
+destination:
+  type: "duckdb"
+  duckdb:
+    file_path: "./data/warehouse.duckdb"
+  schema: "raw_data"
+  table: "raw_orders"
+  batch_size: 1000
+
+pipeline:
+  name: "mysql-to-duckdb-pipeline"
+  data_load_timeout: 30s
+
+logging:
+  level: "info"
+  format: "json"
+

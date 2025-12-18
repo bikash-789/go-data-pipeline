@@ -1,0 +1,31 @@
+temporal:
+  host_port: "localhost:7233"
+  namespace: "default"
+  task_queue: "DATA_QUALITY_PIPELINE"
+
+source:
+  type: "csv"
+  file:
+    path: "./data/ecommerce-data.csv"
+    format: "csv"
+
+destination:
+  type: "postgres"
+  postgresql:
+    host: "localhost"
+    port: 5432
+    user: "postgres"
+    password: "postgres"
+    database: "data_warehouse"
+  schema: "raw_data"
+  table: "raw_orders"
+  batch_size: 1000
+
+pipeline:
+  name: "ecommerce-data-pipeline"
+  data_load_timeout: 30s
+
+logging:
+  level: "info"
+  format: "json"
+

@@ -1,0 +1,26 @@
+temporal:
+  host_port: "localhost:7233"
+  namespace: "default"
+  task_queue: "DATA_QUALITY_PIPELINE"
+
+source:
+  type: "csv"
+  file:
+    path: "./data/data.csv"
+    format: "csv"
+
+destination:
+  type: "duckdb"
+  duckdb:
+    file_path: "./data/warehouse.duckdb"
+  schema: "raw_data"
+  table: "raw_orders"
+  batch_size: 1000
+
+pipeline:
+  name: "ecommerce-data-pipeline"
+  data_load_timeout: 30s
+
+logging:
+  level: "info"
+  format: "json"

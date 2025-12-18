@@ -1,0 +1,36 @@
+temporal:
+  host_port: "localhost:7233"
+  namespace: "default"
+  task_queue: "DATA_QUALITY_PIPELINE"
+
+source:
+  type: "api"
+  api:
+    base_url: "https://api.example.com"
+    endpoint: "/v1/orders"
+    method: "GET"
+    headers:
+      Accept: "application/json"
+      Content-Type: "application/json"
+    query_params:
+      limit: "1000"
+      offset: "0"
+    auth_type: "bearer"
+    auth_token: "${API_AUTH_TOKEN}"
+
+destination:
+  type: "duckdb"
+  duckdb:
+    file_path: "./data/warehouse.duckdb"
+  schema: "raw_data"
+  table: "raw_orders"
+  batch_size: 1000
+
+pipeline:
+  name: "api-to-duckdb-pipeline"
+  data_load_timeout: 60s
+
+logging:
+  level: "info"
+  format: "json"
+

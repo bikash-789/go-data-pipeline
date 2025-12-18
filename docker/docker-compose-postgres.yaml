@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: data-warehouse-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=data_warehouse
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-scripts/postgres:/docker-entrypoint-initdb.d
+
+volumes:
+  postgres-data:
+

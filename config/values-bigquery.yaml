@@ -1,0 +1,28 @@
+temporal:
+  host_port: "localhost:7233"
+  namespace: "default"
+  task_queue: "DATA_QUALITY_PIPELINE"
+
+source:
+  type: "csv"
+  file:
+    path: "./data/ecommerce-data.csv"
+    format: "csv"
+
+destination:
+  type: "bigquery"
+  bigquery:
+    project_id: "your-gcp-project-id"
+    credentials_path: "./credentials/service-account.json"
+  schema: "raw_data"
+  table: "raw_orders"
+  batch_size: 1000
+
+pipeline:
+  name: "ecommerce-data-pipeline"
+  data_load_timeout: 60s
+
+logging:
+  level: "info"
+  format: "json"
+
